@@ -1,0 +1,60 @@
+version: v0.4.0
+
+listeners:
+  - type: model
+    name: model_listener
+    port: 12000
+
+model_providers:
+  - model: openai/gpt-4o-mini
+    base_url: https://openrouter.ai/api/v1
+    provider_interface: openrouter
+    access_key: $OPENROUTER_API_KEY
+    default: true
+  - model: anthropic/claude-sonnet-4.5
+    base_url: https://openrouter.ai/api/v1
+    provider_interface: openrouter
+    access_key: $OPENROUTER_API_KEY
+  - model: openai/gpt-4o
+    base_url: https://openrouter.ai/api/v1
+    provider_interface: openrouter
+    access_key: $OPENROUTER_API_KEY
+
+model_aliases:
+  fast-model:
+    target: openai/gpt-4o-mini
+  reasoning-model:
+    target: anthropic/claude-sonnet-4.5
+
+routing_preferences:
+  - name: complex_reasoning
+    description: Deep analysis, multi-step reasoning, mathematical proofs, and complex problem solving.
+    models: [anthropic/claude-sonnet-4.5]
+  - name: code_generation
+    description: Writing new code, implementing functions and middleware, fixing bugs, and refactoring source code.
+    models: [anthropic/claude-sonnet-4.5]
+  - name: general_tasks
+    description: Routine questions, definitions, explanations of existing concepts, and short summaries.
+    models: [openai/gpt-4o-mini]
+  - name: code_review
+    description: Reviewing existing code and suggesting improvements without implementing new code.
+    models: [anthropic/claude-sonnet-4.5, openai/gpt-4o]
+    selection_policy:
+      prefer: cheapest
+
+routing:
+  session_ttl_seconds: 600
+  session_max_entries: 10000
+  session_cache:
+    type: memory
+
+model_metrics_sources:
+  - type: cost
+    provider: models.dev
+    url: https://models.dev/api.json
+    refresh_interval: 3600
+    model_aliases:
+      anthropic/claude-sonnet-4-5: anthropic/claude-sonnet-4.5
+
+tracing:
+  random_sampling: 100

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+config.local.yaml
+logs/
+*.jsonl
+.repo-meta.json
