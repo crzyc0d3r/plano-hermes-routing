@@ -19,18 +19,9 @@ inspectable without credentials or model downloads. They do not implement
 Plano's alias resolution, affinity, price ordering or provider fallback; those
 behaviors belong to the native proxy.
 
-```mermaid
-flowchart LR
-    C[Hermes or history-preserving client] -->|chat + X-Model-Affinity| P[Native Plano :12000]
-    P --> R[Preference routing model]
-    P <--> A[600-second affinity cache]
-    P --> K[Price catalog]
-    P -->|ordered eligible models + fallback| M[OpenRouter completion API]
-    P --> O[planoai obs]
-    F[Local fixture server :8902] -. optional substitute .-> R
-    F -. fixed prices .-> K
-    F -. deterministic completion .-> M
-```
+![Plano + Hermes routing · Architecture and data flow](docs/architecture.svg)
+
+[Run the local fixtures](#run-the-local-fixtures) to check the client and mock provider before adding a native proxy or live credentials.
 
 ## Code map
 
