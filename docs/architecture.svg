@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="909" height="979" viewBox="0 0 909 979" role="img" aria-labelledby="title description">
+  <title id="title">Plano + Hermes routing · Architecture and data flow</title>
+  <desc id="description">Hermes or history-preserving client → Native Plano :12000 (chat + X-Model-Affinity). Native Plano :12000 → Preference routing model. Native Plano :12000 ↔ 600-second affinity cache. Native Plano :12000 → Price catalog. Native Plano :12000 → OpenRouter completion API (ordered eligible models + fallback). Native Plano :12000 → planoai obs. Local fixture server :8902 → Preference routing model (optional substitute). Local fixture server :8902 → Price catalog (fixed prices). Local fixture server :8902 → OpenRouter completion API (deterministic completion).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+  </defs>
+  <rect x="1" y="1" width="907" height="977" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M144,76.11 C144,102.51 144,138.2 144,166.65" class="edge-bg"/><path d="M144,76.11 C144,102.51 144,138.2 144,166.65" class="edge"/><polygon class="arrow" points="147.61,166.55 144,176.85 140.4,166.55"/></g>
+    <g class="gray"><path d="M155.89,249.11 C176.19,305.23 216.37,414.46 227,430 246.24,458.12 273.48,484.24 297.9,504.64" class="edge-bg"/><path d="M155.89,249.11 C176.19,305.23 216.37,414.46 227,430 246.24,458.12 273.48,484.24 297.9,504.64" class="edge"/><polygon class="arrow" points="300.12,501.8 305.82,511.11 295.56,507.39"/></g>
+    <g class="gray"><path d="M97.49,259.43 C67.47,292.31 34,340.32 34,391 34,391 34,391 34,778.99 34,823.29 67.97,850.25 110.3,866.65" class="edge-bg"/><path d="M97.49,259.43 C67.47,292.31 34,340.32 34,391 34,391 34,391 34,778.99 34,823.29 67.97,850.25 110.3,866.65" class="edge"/><polygon class="arrow" points="111.47,863.24 119.97,870.08 109.05,870.03"/><polygon class="arrow" points="94.66,257.17 104.36,252.17 99.9,262.13"/></g>
+    <g class="gray"><path d="M140.78,249.45 C135.85,316.85 132.52,471.92 192,582 199.6,596.06 210.73,608.75 222.67,619.66" class="edge-bg"/><path d="M140.78,249.45 C135.85,316.85 132.52,471.92 192,582 199.6,596.06 210.73,608.75 222.67,619.66" class="edge"/><polygon class="arrow" points="224.85,616.78 230.32,626.22 220.15,622.25"/></g>
+    <g class="gray"><path d="M186.36,249.37 C193.78,256.36 201.03,264.04 207,272 224.42,295.22 213.89,311.08 235,331 240.81,336.48 247.18,341.48 253.92,346.05" class="edge-bg"/><path d="M186.36,249.37 C193.78,256.36 201.03,264.04 207,272 224.42,295.22 213.89,311.08 235,331 240.81,336.48 247.18,341.48 253.92,346.05" class="edge"/><polygon class="arrow" points="255.8,342.98 262.63,351.49 251.99,349.1"/></g>
+    <g class="gray"><path d="M126.9,249.23 C110.75,283.73 89,339.73 89,391 89,391 89,391 89,664 89,708.5 128.57,736.03 171.01,752.76" class="edge-bg"/><path d="M126.9,249.23 C110.75,283.73 89,339.73 89,391 89,391 89,391 89,664 89,708.5 128.57,736.03 171.01,752.76" class="edge"/><polygon class="arrow" points="172.11,749.32 180.54,756.25 169.63,756.09"/></g>
+    <g class="violet"><path d="M587.75,249.23 C587.1,294.57 579.75,376.32 539,430 514.54,462.23 478.43,487.94 444.67,506.96" class="edge-bg"/><path d="M587.75,249.23 C587.1,294.57 579.75,376.32 539,430 514.54,462.23 478.43,487.94 444.67,506.96" class="edge dash"/><polygon class="arrow" points="446.58,510.02 435.81,511.78 443.13,503.68"/></g>
+    <g class="violet"><path d="M651.59,249.44 C689.63,273.01 734.4,308.48 756,354 770.48,384.52 772.23,400.38 756,430 683.5,562.32 507.85,620.52 392.75,645.13" class="edge-bg"/><path d="M651.59,249.44 C689.63,273.01 734.4,308.48 756,354 770.48,384.52 772.23,400.38 756,430 683.5,562.32 507.85,620.52 392.75,645.13" class="edge dash"/><polygon class="arrow" points="393.69,648.62 382.88,647.17 392.23,641.55"/></g>
+    <g class="violet"><path d="M467.81,249.46 C456.26,255.75 445.38,263.2 436,272 430.38,277.27 415.71,310.68 403.23,340.76" class="edge-bg"/><path d="M467.81,249.46 C456.26,255.75 445.38,263.2 436,272 430.38,277.27 415.71,310.68 403.23,340.76" class="edge dash"/><polygon class="arrow" points="406.62,341.99 399.37,350.15 399.95,339.25"/></g>
+    <g class="ink"><rect class="node" x="0" y="0" width="288" height="76" rx="14"/><circle class="well" cx="31" cy="38" r="20"/><use xlink:href="#i-send" transform="translate(17.8,24.8) scale(.55)"/><text x="165" y="32.5" class="main">Hermes or</text><text x="165" y="55.5" class="main">history-preserving client</text></g>
+    <g class="blue"><rect class="node" x="20.5" y="181" width="247" height="68" rx="14"/><circle class="well" cx="51.5" cy="215" r="20"/><use xlink:href="#i-send" transform="translate(38.3,201.8) scale(.55)"/><text x="165" y="221" class="main">Native Plano :12000</text></g>
+    <g class="violet"><rect class="node" x="205.5" y="514" width="299" height="68" rx="14"/><circle class="well" cx="236.5" cy="548" r="20"/><use xlink:href="#i-chip" transform="translate(223.3,534.8) scale(.55)"/><text x="376" y="554" class="main">Preference routing model</text></g>
+    <g class="green"><rect class="node" x="124" y="858.99" width="298" height="68" rx="14"/><circle class="well" cx="155" cy="892.99" r="20"/><use xlink:href="#i-db" transform="translate(141.8,879.79) scale(.55)"/><text x="294" y="898.99" class="main">600-second affinity cache</text></g>
+    <g class="green"><rect class="node" x="191" y="629" width="188" height="68" rx="14"/><circle class="well" cx="222" cy="663" r="20"/><use xlink:href="#i-check" transform="translate(208.8,649.8) scale(.55)"/><text x="306" y="669" class="main">Price catalog</text></g>
+    <g class="blue"><rect class="node" x="240" y="354" width="286" height="76" rx="14"/><circle class="well" cx="271" cy="392" r="20"/><use xlink:href="#i-send" transform="translate(257.8,378.8) scale(.55)"/><text x="404" y="386.5" class="main">OpenRouter completion</text><text x="404" y="409.5" class="main">API</text></g>
+    <g class="green"><rect class="node" x="184.5" y="743.99" width="177" height="68" rx="14"/><circle class="well" cx="215.5" cy="777.99" r="20"/><use xlink:href="#i-check" transform="translate(202.3,764.79) scale(.55)"/><text x="294" y="783.99" class="main">planoai obs</text></g>
+    <g class="ink"><rect class="node" x="440.5" y="181" width="293" height="68" rx="14"/><circle class="well" cx="471.5" cy="215" r="20"/><use xlink:href="#i-doc" transform="translate(458.3,201.8) scale(.55)"/><text x="608" y="221" class="main">Local fixture server :8902</text></g>
+    <g class="gray"><rect class="pill" x="148" y="103" width="153" height="51" rx="10"/><text x="224.5" y="123.6" class="badge">chat +</text><text x="224.5" y="144.6" class="badge">X-Model-Affinity</text></g>
+    <g class="gray"><rect class="pill" x="239" y="276" width="159" height="51" rx="10"/><text x="318.5" y="296.6" class="badge">ordered eligible</text><text x="318.5" y="317.6" class="badge">models + fallback</text></g>
+    <g class="violet"><rect class="pill" x="577.67" y="377" width="168" height="30" rx="10"/><text x="661.67" y="397.6" class="badge">optional substitute</text></g>
+    <g class="violet"><rect class="pill" x="742.96" y="457" width="110" height="30" rx="10"/><text x="797.96" y="477.6" class="badge">fixed prices</text></g>
+    <g class="violet"><rect class="pill" x="440" y="276" width="123" height="51" rx="10"/><text x="501.5" y="296.6" class="badge">deterministic</text><text x="501.5" y="317.6" class="badge">completion</text></g>
+  </g>
+</svg>
